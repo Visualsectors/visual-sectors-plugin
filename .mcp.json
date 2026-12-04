@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "visual-sectors": {
+      "type": "http",
+      "url": "https://api.visualsectors.com/mcp"
+    }
+  }
+}
