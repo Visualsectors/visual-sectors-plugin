@@ -1,12 +1,12 @@
 {
   "name": "visual-sectors",
-  "description": "The Visual Sectors plugin: market data and the Confirmed Pullback AI strategy for US-listed stock research.",
+  "description": "The Visual Sectors plugin: market data and two strategies, Confirmed Pullback and Breakout, for US-listed stock research.",
   "owner": { "name": "Visual Sectors", "url": "https://visualsectors.com" },
   "plugins": [
     {
       "name": "visual-sectors",
       "source": "./",
-      "description": "Visual Sectors market data and the Confirmed Pullback AI strategy for US-listed stock research, read through your Visual Sectors account."
+      "description": "Visual Sectors market data and two strategies, Confirmed Pullback and Breakout, for US-listed stock research, read through your Visual Sectors account."
     }
   ]
 }
