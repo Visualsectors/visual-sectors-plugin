@@ -2,10 +2,11 @@
 
 Generate edge. Make it durable. 25 proprietary options indicators with four signals, plus support and resistance — backed by technicals, fundamentals, time series, news, sentiment and macro.
 
-This plugin gives Claude two things:
+This plugin gives Claude three things:
 
 - **The Visual Sectors connector.** Claude reads the Visual Sectors Data API for any US-listed stock: support and resistance levels and their hold rates over past sessions, technical indicators, fundamentals, daily price history, news with its sentiment score, macro series, the market regime, the options indicators, the gamma regime, the expected move and the per-stock volatility index. Every tool is read-only.
 - **The Confirmed Pullback skill.** It shows Claude how to run Visual Sectors' first AI strategy for a week: the candidate list, the AI grader's verdicts and a trade plan, with the strategy's record and its caveats.
+- **The Breakout skill.** It shows Claude how to run the Breakout strategy (A10), a lead hypothesis, not proven: each session's breakout signals and a trade plan with stops, targets and exit days, sized down when market volatility is high, with the record and its caveats.
 
 ## Install
 
@@ -19,11 +20,11 @@ In Claude on the web or the desktop app, open claude.ai/customize/connectors, se
 
 ## Access
 
-Connect with your Visual Sectors account. Signing in takes you to visualsectors.com and asks you to approve read-only access. Supporting datasets and the strategy's weekly candidate list are free. Options indicators need Data API Pro. The strategy's AI verdicts and trade plans need Data API Pro or a Visual Sectors Pro subscription. Your plan decides what you can read, and a tool says so when something is not included. Plans are bought on the Visual Sectors website, never in the chat.
+Connect with your Visual Sectors account. Signing in takes you to visualsectors.com and asks you to approve read-only access. Supporting datasets, Confirmed Pullback's weekly candidate list and Breakout's signals are free. Options indicators need Data API Pro. The strategies' AI verdicts and trade plans need Data API Pro or a Visual Sectors Pro subscription. Your plan decides what you can read, and a tool says so when something is not included. Plans are bought on the Visual Sectors website, never in the chat.
 
 ## What the plugin runs, sends and fetches
 
-- It runs no code on your computer. It contains one skill (text), one icon and the address of one remote MCP server.
+- It runs no code on your computer. It contains two skills (text), one icon and the address of one remote MCP server.
 - Claude sends each tool request, such as a ticker, dates and field names, to `https://api.visualsectors.com/mcp`, and nowhere else. Sign-in runs on `https://visualsectors.com`.
 - The server records each request for your plan's limits and billing. It never receives your conversation, Claude's memory or your files. The [privacy policy](https://api.visualsectors.com/legal/privacy) has the details.
 

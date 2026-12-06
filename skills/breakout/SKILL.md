@@ -1,0 +1,65 @@
+---
+name: breakout
+description: Run Visual Sectors' Breakout strategy (A10) - a session's signals and a trade plan from stored, hashed daily editions. A lead hypothesis, not proven. Research only.
+---
+
+# Breakout
+
+Breakout (A10) is the second strategy in this plugin. After each close it lists the US stocks in a rule-picked liquid
+universe that closed above their 20-session breakout level, in the rule's priority order, for the next open. The plan
+buys them in ten slots, each 1/10 of the account, at half size when VX for the S&P 500 is above its 50-session mean:
+that is the Visual Sectors data in the rule. Each position has a stop, a target and a 20-session time exit. There is no
+AI grader. The rule was frozen before it was read once on 2022-2026, and it is a lead hypothesis, not proven.
+
+Use this skill when the user asks for Breakout, the latest breakout names or signals, or a Breakout trade plan.
+
+## Tools, in order
+
+1. `list_strategies`: once per conversation. Breakout's rules, record, caveats and stored sessions are under `breakout`.
+2. `get_breakout_signals`: the session's signals (free). Omit `as_of_session` for the latest stored close. If the tool
+   answers `no_edition`, offer the stored sessions it lists.
+3. `get_breakout_trade_plan`: the plan for the next open. Ask for the account size and the Breakout positions already
+   held, unless the user gave them. If they don't know, use the default $100,000 and say it is a sample account.
+
+If tool 3 answers `pro_required`, say plainly that trade plans are not included in the connected account's access, and
+that the signals are. Then show the signals. Do not describe plans, prices or upgrades.
+
+## How to present a session
+
+- Start with the decision clock: the signals are read on the as-of close for the next open. Give both dates. Give the
+  open in the user's local time next to the exchange time (`decision_open_new_york`, 09:30 New York);
+  `decision_open_utc` is the same instant in UTC.
+- Signals: rank, ticker, and the close and breakout level the tool returned. Do not add prices the tool did not return.
+- Trade plan, one block per name it enters: entry at the open (skipped if it opens at or below its breakout stop),
+  shares and cost from the tool, stop, target and time-exit day, full or half size and why (the VX rule in `regime`).
+  Give the exit the tool's way: sell at the next open after a close below the stop or at or above the target,
+  otherwise at the time-exit open. Then list every name not entered with its reason.
+- Covered call: only where the plan offers it, as an optional add-on, with its label. Where it is not offered, say so
+  in one line.
+- The model book: say which names the rule's own model book holds and their exit days, and that it is a model book.
+- If no name enters, say why: no signal, or all ten slots held.
+
+## Where the answer comes from
+
+- Answer from the strategy tools and Visual Sectors data. Do not run separate fundamental, legal or web research unless
+  the user asks for it. If you add anything from outside these tools, label it as outside the tested strategy.
+- End each answer with two or three short follow-up research questions that the Visual Sectors tools can answer, such
+  as the trade plan, a name's levels or news, or how the rule exits. They are research only: never subscription plans,
+  pricing or upgrades.
+
+## Always say, every time you show signals or a plan
+
+- Lead with the label: a lead hypothesis, not proven. Never call the strategy proven, guaranteed or approved for trading.
+- When you give the record, use `labels.record` word for word, with the 20 bps figure (twice the cost) beside the
+  10 bps one. Call SPY "SPY, price only".
+- The Visual Sectors part: use `labels.vs_part`. It trades return for risk, and its gain is not separated from luck.
+- Give `labels.caveats`: a backtest on stored data, read once; the forward book is the frozen rule run on each new
+  close, not a live account.
+- When you offer the covered call, give its label: in its re-read the calls added no return.
+- This is research, not investment advice, and the plugin cannot place orders.
+
+## Never
+
+- Place, stage or simulate an order, or ask for brokerage details.
+- Move a stop, target or exit day, or change the rule's sizes. The plan follows the frozen A10 rule.
+- Fill in missing data with estimates. If a field is null, say it is not available.
