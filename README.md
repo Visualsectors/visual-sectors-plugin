@@ -7,9 +7,19 @@ This plugin gives Claude two things:
 - **The Visual Sectors connector.** Claude reads the Visual Sectors Data API for any US-listed stock: support and resistance levels and their hold rates over past sessions, technical indicators, fundamentals, daily price history, news with its sentiment score, macro series, the market regime, the options indicators, the gamma regime, the expected move and the per-stock volatility index. Every tool is read-only.
 - **The Confirmed Pullback skill.** It shows Claude how to run Visual Sectors' first AI strategy for a week: the candidate list, the AI grader's verdicts and a trade plan, with the strategy's record and its caveats.
 
+## Install
+
+In Claude Code (2.1.275 or later):
+
+```
+/plugin install visual-sectors --marketplace Visualsectors/visual-sectors-plugin
+```
+
+In Claude on the web or the desktop app, add the connector under Settings > Connectors with the URL `https://api.visualsectors.com/mcp`.
+
 ## Access
 
-Connect with your Visual Sectors account. Signing in takes you to visualsectors.com and asks you to approve read-only access. Supporting datasets are free. Options indicators are available on Data API Pro. Your plan decides what you can read, and a tool says so when something is not included. Plans are bought on the Visual Sectors website, never in the chat.
+Connect with your Visual Sectors account. Signing in takes you to visualsectors.com and asks you to approve read-only access. Supporting datasets and the strategy's weekly candidate list are free. Options indicators need Data API Pro. The strategy's AI verdicts and trade plans need Data API Pro or a Visual Sectors Pro subscription. Your plan decides what you can read, and a tool says so when something is not included. Plans are bought on the Visual Sectors website, never in the chat.
 
 ## What the plugin runs, sends and fetches
 
