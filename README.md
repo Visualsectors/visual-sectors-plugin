@@ -15,7 +15,7 @@ In Claude Code (2.1.275 or later):
 /plugin install visual-sectors --marketplace Visualsectors/visual-sectors-plugin
 ```
 
-In Claude on the web or the desktop app, add the connector under Settings > Connectors with the URL `https://api.visualsectors.com/mcp`.
+In Claude on the web or the desktop app, open claude.ai/customize/connectors, select Add, then Add custom connector, and give it the URL `https://api.visualsectors.com/mcp`.
 
 ## Access
 
