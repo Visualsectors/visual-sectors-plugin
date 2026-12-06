@@ -1,0 +1,32 @@
+# Every pull request and every push to main: Claude Code's plugin validator with the plugin directory's submission
+# checks, plus this repository's rules for a public plugin (scripts/check.mjs). A GitHub-hosted runner, because this
+# repository is public: pull requests from forks must never run on a self-hosted machine.
+name: Validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Install Claude Code (pinned)
+        run: npm install --global --no-audit --no-fund @anthropic-ai/claude-code@2.1.337
+      - name: Validate the plugin
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-config
+          DISABLE_TELEMETRY: '1'
+          DISABLE_AUTOUPDATER: '1'
+        run: |
+          claude --version
+          node scripts/check.mjs
