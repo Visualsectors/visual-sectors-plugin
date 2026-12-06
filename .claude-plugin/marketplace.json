@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "visual-sectors",
-      "source": "./",
+      "source": "./visual-sectors",
       "description": "Visual Sectors market data and two strategies, Confirmed Pullback and Breakout, for US-listed stock research, read through your Visual Sectors account."
     }
   ]
