@@ -1,7 +1,6 @@
 {
   "name": "visual-sectors",
-  "displayName": "Visual Sectors",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Visual Sectors market data and two strategies, Confirmed Pullback and Breakout, for US-listed stock research, read through your Visual Sectors account.",
   "author": {
     "name": "Visual Sectors",
@@ -10,9 +9,5 @@
   "homepage": "https://api.visualsectors.com/",
   "repository": "https://github.com/Visualsectors/visual-sectors-plugin",
   "keywords": ["market-data", "stocks", "options", "research", "read-only"],
-  "icon": "./assets/vs-mark-512.png",
-  "documentationUrl": "https://api.visualsectors.com/dashboard/docs/mcp",
-  "supportUrl": "https://api.visualsectors.com/dashboard/support",
-  "privacyPolicyUrl": "https://api.visualsectors.com/legal/privacy",
-  "termsOfServiceUrl": "https://api.visualsectors.com/legal/api-plan"
+  "privacyPolicyUrl": "https://api.visualsectors.com/legal/privacy"
 }
