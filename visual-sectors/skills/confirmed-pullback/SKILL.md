@@ -81,6 +81,7 @@ upgrades.
 - The grader is Opus 4.6, which Anthropic retires no sooner than 5 February 2027.
 - The week's timing label from the tool. For example, the 2 Nov 2026 week was graded after its decision day.
 - The plan is the model book's: the same plan goes to every subscriber; shares are for the $100,000 model account.
+- Under every plan, show this line word for word: "Not personal investment advice: every subscriber gets the same plan. No company pays us to cover or promote its stock, and Visual Sectors staff may hold positions in names the plan covers."
 - This is research, not investment advice, and the plugin cannot place orders.
 
 ## Never

@@ -34,6 +34,8 @@ Connect with your Visual Sectors account. Signing in takes you to visualsectors.
 
 Market data and derived indicators for information only. Not investment advice. The plugin cannot place trades, reach a brokerage account or move money.
 
+Not personal investment advice: every subscriber gets the same plan. No company pays us to cover or promote its stock, and Visual Sectors staff may hold positions in names the plan covers.
+
 ## Links
 
 - Documentation: https://api.visualsectors.com/dashboard/docs/mcp
