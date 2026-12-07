@@ -1,15 +1,16 @@
 ---
 name: breakout
-description: Run Visual Sectors' Breakout strategy (A10) - a session's signals and a trade plan from stored, hashed daily editions. A lead hypothesis, not proven. Research only.
+description: Run Visual Sectors' Breakout strategy (A10) - a session's signals and the model book's plan, the same for every subscriber. A lead hypothesis, not proven. Research only.
 ---
 
 # Breakout
 
 Breakout (A10) is the second strategy in this plugin. After each close it lists the US stocks in a rule-picked liquid
-universe that closed above their 20-session breakout level, in the rule's priority order, for the next open. The plan
-buys them in ten slots, each 1/10 of the account, at half size when VX for the S&P 500 is above its 50-session mean:
-that is the Visual Sectors data in the rule. Each position has a stop, a target and a 20-session time exit. There is no
-AI grader. The rule was frozen before it was read once on 2022-2026, and it is a lead hypothesis, not proven.
+universe that closed above their 20-session breakout level, in the rule's priority order, for the next open. The model
+book buys them in ten slots, each 1/10 of its $100,000 model account, at half size when VX for the S&P 500 is above its
+50-session mean: that is the Visual Sectors data in the rule. Each position has a stop, a target and a 20-session time
+exit. There is no AI grader. The rule was frozen before it was read once on 2022-2026, and it is a lead hypothesis,
+not proven.
 
 Use this skill when the user asks for Breakout, the latest breakout names or signals, or a Breakout trade plan.
 
@@ -18,8 +19,10 @@ Use this skill when the user asks for Breakout, the latest breakout names or sig
 1. `list_strategies`: once per conversation. Breakout's rules, record, caveats and stored sessions are under `breakout`.
 2. `get_breakout_signals`: the session's signals (free). Omit `as_of_session` for the latest stored close. If the tool
    answers `no_edition`, offer the stored sessions it lists.
-3. `get_breakout_trade_plan`: the plan for the next open. Ask for the account size and the Breakout positions already
-   held, unless the user gave them. If they don't know, use the default $100,000 and say it is a sample account.
+3. `get_breakout_trade_plan`: the model book's plan for the next open. It takes no account size or holdings: the same
+   plan goes to every subscriber, its shares are for the $100,000 model account, it fills only the slots the model
+   book has free, and it skips a name only when the model book already holds it. Do not ask for the user's account
+   size or positions.
 
 If tool 3 answers `pro_required`, say plainly that trade plans are not included in the connected account's access, and
 that the signals are. Then show the signals. Do not describe plans, prices or upgrades.
@@ -30,14 +33,16 @@ that the signals are. Then show the signals. Do not describe plans, prices or up
   open in the user's local time next to the exchange time (`decision_open_new_york`, 09:30 New York);
   `decision_open_utc` is the same instant in UTC.
 - Signals: rank, ticker, and the close and breakout level the tool returned. Do not add prices the tool did not return.
+- Before the plan, say: "The same plan goes to every subscriber; shares are for the $100,000 model account."
 - Trade plan, one block per name it enters: entry at the open (skipped if it opens at or below its breakout stop),
-  shares and cost from the tool, stop, target and time-exit day, full or half size and why (the VX rule in `regime`).
+  shares and cost from the tool (for the model account), stop, target and time-exit day, full or half size and why
+  (the VX rule in `regime`).
   Give the exit the tool's way: sell at the next open after a close below the stop or at or above the target,
   otherwise at the time-exit open. Then list every name not entered with its reason.
 - Covered call: only where the plan offers it, as an optional add-on, with its label. Where it is not offered, say so
   in one line.
 - The model book: say which names the rule's own model book holds and their exit days, and that it is a model book.
-- If no name enters, say why: no signal, or all ten slots held.
+- If no name enters, say why: no signal, or all ten of the model book's slots held.
 
 ## Where the answer comes from
 
@@ -56,10 +61,13 @@ that the signals are. Then show the signals. Do not describe plans, prices or up
 - Give `labels.caveats`: a backtest on stored data, read once; the forward book is the frozen rule run on each new
   close, not a live account.
 - When you offer the covered call, give its label: in its re-read the calls added no return.
+- The plan is the model book's: the same plan goes to every subscriber; shares are for the $100,000 model account.
 - This is research, not investment advice, and the plugin cannot place orders.
 
 ## Never
 
 - Place, stage or simulate an order, or ask for brokerage details.
+- Ask for the user's account size, holdings or positions, or fit the plan to them: never rescale its shares, or drop
+  or add a name because the user holds it. The plan is the model book's, the same for every subscriber.
 - Move a stop, target or exit day, or change the rule's sizes. The plan follows the frozen A10 rule.
 - Fill in missing data with estimates. If a field is null, say it is not available.

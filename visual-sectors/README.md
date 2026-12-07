@@ -5,8 +5,10 @@ Generate edge. Make it durable. 25 proprietary options indicators with four sign
 This plugin gives Claude three things:
 
 - **The Visual Sectors connector.** Claude reads the Visual Sectors Data API for any US-listed stock: support and resistance levels and their hold rates over past sessions, technical indicators, fundamentals, daily price history, news with its sentiment score, macro series, the market regime, the options indicators, the gamma regime, the expected move and the per-stock volatility index. Every tool is read-only.
-- **The Confirmed Pullback skill.** It shows Claude how to run Visual Sectors' first AI strategy for a week: the candidate list, the AI grader's verdicts and a trade plan, with the strategy's record and its caveats.
-- **The Breakout skill.** It shows Claude how to run the Breakout strategy (A10), a lead hypothesis, not proven: each session's breakout signals and a trade plan with stops, targets and exit days, sized down when market volatility is high, with the record and its caveats.
+- **The Confirmed Pullback skill.** It shows Claude how to run Visual Sectors' first AI strategy for a week: the candidate list, the AI grader's verdicts and the model book's trade plan, with the strategy's record and its caveats.
+- **The Breakout skill.** It shows Claude how to run the Breakout strategy (A10), a lead hypothesis, not proven: each session's breakout signals and the model book's trade plan with stops, targets and exit days, sized down when market volatility is high, with the record and its caveats.
+
+Each trade plan is the strategy's model book: the same plan goes to every subscriber, and its shares are for the $100,000 model account. The skills never ask for your account size or holdings, and the plugin cannot place orders.
 
 ## Install
 
