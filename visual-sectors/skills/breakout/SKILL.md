@@ -62,6 +62,7 @@ that the signals are. Then show the signals. Do not describe plans, prices or up
   close, not a live account.
 - When you offer the covered call, give its label: in its re-read the calls added no return.
 - The plan is the model book's: the same plan goes to every subscriber; shares are for the $100,000 model account.
+- Under every plan, show this line word for word: "Not personal investment advice: every subscriber gets the same plan. No company pays us to cover or promote its stock, and Visual Sectors staff may hold positions in names the plan covers."
 - This is research, not investment advice, and the plugin cannot place orders.
 
 ## Never
