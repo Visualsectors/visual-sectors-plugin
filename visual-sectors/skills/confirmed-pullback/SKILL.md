@@ -19,7 +19,7 @@ list, or a trade plan for the strategy.
 
 1. `list_strategies`: once per conversation. It gives the rules, the record (including the checks that failed), the
    grader, the stored weeks and what each account can read.
-2. `get_strategy_candidates`: the week's list (free). Omit `decision_date` for the latest stored week. If the user
+2. `get_strategy_candidates`: the week's list. Omit `decision_date` for the latest stored week. If the user
    names a week, pass that Monday as `decision_date`. If the tool answers `no_edition`, offer the stored weeks it lists.
 3. `get_strategy_verdicts`: the grader's verdict on each name. Use it when the user wants to know why a name was
    kept or skipped.
@@ -41,9 +41,9 @@ tracked at 1 month (1M), 2 weeks (2W) and 1 week (1W). Use them only when the us
   at 1W each lot is half of it;
 - you may show `exits_by_hold` side by side, but keep X5S1 first and label it as the served book.
 
-If tool 3 or 4 answers `pro_required`, say plainly that the verdicts and trade plans are not included in the
-connected account's access, and that the candidates are. Then show the candidates. Do not describe plans, prices or
-upgrades.
+If tool 2, 3 or 4 answers `pro_required`, say plainly that the candidates, verdicts and trade plans are not included in
+the connected account's access, and that the strategy's rules and record are. Then show those, from `list_strategies`.
+Do not describe plans, prices or upgrades.
 
 ## How to present a week
 

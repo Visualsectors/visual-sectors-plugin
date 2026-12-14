@@ -17,15 +17,16 @@ Use this skill when the user asks for Breakout, the latest breakout names or sig
 ## Tools, in order
 
 1. `list_strategies`: once per conversation. Breakout's rules, record, caveats and stored sessions are under `breakout`.
-2. `get_breakout_signals`: the session's signals (free). Omit `as_of_session` for the latest stored close. If the tool
-   answers `no_edition`, offer the stored sessions it lists.
+2. `get_breakout_signals`: the session's signals. Omit `as_of_session` for the latest stored close. If the tool answers
+   `no_edition`, offer the stored sessions it lists.
 3. `get_breakout_trade_plan`: the model book's plan for the next open. It takes no account size or holdings: the same
    plan goes to every subscriber, its shares are for the $100,000 model account, it fills only the slots the model
    book has free, and it skips a name only when the model book already holds it. Do not ask for the user's account
    size or positions.
 
-If tool 3 answers `pro_required`, say plainly that trade plans are not included in the connected account's access, and
-that the signals are. Then show the signals. Do not describe plans, prices or upgrades.
+If tool 2 or 3 answers `pro_required`, say plainly that the signals and trade plans are not included in the connected
+account's access, and that the strategy's rules and record are. Then show those, from `list_strategies`. Do not describe
+plans, prices or upgrades.
 
 ## How to present a session
 
