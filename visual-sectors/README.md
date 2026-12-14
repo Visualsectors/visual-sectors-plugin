@@ -22,7 +22,7 @@ In Claude on the web or the desktop app, open claude.ai/customize/connectors, se
 
 ## Access
 
-Connect with your Visual Sectors account. Signing in takes you to visualsectors.com and asks you to approve read-only access. Supporting datasets, Confirmed Pullback's weekly candidate list and Breakout's signals are free. Options indicators need Data API Pro. The strategies' AI verdicts and trade plans need Data API Pro or a Visual Sectors Pro subscription. Your plan decides what you can read, and a tool says so when something is not included. Plans are bought on the Visual Sectors website, never in the chat.
+Connect with your Visual Sectors account. Signing in takes you to visualsectors.com and asks you to approve read-only access. Supporting datasets and each strategy's rules and record are free. Options indicators need Data API Pro. The strategies' lists, AI verdicts and trade plans need Data API Pro or a Visual Sectors Pro subscription. Your plan decides what you can read, and a tool says so when something is not included. Plans are bought on the Visual Sectors website, never in the chat.
 
 ## What the plugin runs, sends and fetches
 
