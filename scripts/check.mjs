@@ -46,7 +46,7 @@ if (plugin) {
     errors.push(`directory refuses: ${f.code}: ${f.message}`);
   }
   const skills = plugin.provides?.skills ?? [];
-  if (skills.length !== 2) errors.push(`validator saw ${skills.length} skills, expected 2`);
+  if (skills.length !== 3) errors.push(`validator saw ${skills.length} skills, expected 3`);
 }
 
 // 3. The directory's checks that the validator does not run. Its portal reported them on 2026-12-06 for the plugin

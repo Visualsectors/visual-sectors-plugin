@@ -1,7 +1,7 @@
 {
   "name": "visual-sectors",
-  "version": "1.2.3",
-  "description": "Visual Sectors market data and two strategies, Confirmed Pullback and Breakout, for US-listed stock research, read through your Visual Sectors account.",
+  "version": "1.2.6",
+  "description": "Visual Sectors market data and three strategies, Confirmed Pullback, Breakout and 1DTE gamma, for US-listed stock research, read through your Visual Sectors account.",
   "author": {
     "name": "Visual Sectors",
     "url": "https://visualsectors.com"

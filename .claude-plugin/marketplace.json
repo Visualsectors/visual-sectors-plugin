@@ -1,12 +1,12 @@
 {
   "name": "visual-sectors",
-  "description": "The Visual Sectors plugin: market data and two strategies, Confirmed Pullback and Breakout, for US-listed stock research.",
+  "description": "The Visual Sectors plugin: market data and three strategies, Confirmed Pullback, Breakout and 1DTE gamma, for US-listed stock research.",
   "owner": { "name": "Visual Sectors", "url": "https://visualsectors.com" },
   "plugins": [
     {
       "name": "visual-sectors",
       "source": "./visual-sectors",
-      "description": "Visual Sectors market data and two strategies, Confirmed Pullback and Breakout, for US-listed stock research, read through your Visual Sectors account."
+      "description": "Visual Sectors market data and three strategies, Confirmed Pullback, Breakout and 1DTE gamma, for US-listed stock research, read through your Visual Sectors account."
     }
   ]
 }
