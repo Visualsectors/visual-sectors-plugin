@@ -84,6 +84,17 @@ for (const file of inPlugin.filter(f => /\.(md|json)$/u.test(f) || f === 'LICENS
   for (const [re, what] of RISKY) if (re.test(text)) errors.push(`${PLUGIN}/${file}: names ${what}; the directory refuses it in a plugin`);
 }
 
+// The directory refused 1.2.6 on 2026-12-22 with "Text changed in a plugin with commands", for a code block in
+// README.md. Skills run as commands, and Claude Code puts a command's arguments in place of $ARGUMENTS, $0, $1 and so
+// on, so a dollar amount in a skill can be rewritten. The plugin's text stays plain: no code blocks or code spans, no
+// dollar sign before a letter, digit or brace, and no angle-bracket placeholders.
+const PLAIN = [[/`/u, 'a code block or code span'], [/\$[A-Za-z0-9{(]/u, 'a dollar sign that reads as a variable'],
+  [/<[A-Za-z][^>]*>/u, 'an angle-bracket placeholder']];
+for (const file of inPlugin.filter(f => /\.md$/u.test(f))) {
+  const text = read(`${PLUGIN}/${file}`);
+  for (const [re, what] of PLAIN) if (re.test(text)) errors.push(`${PLUGIN}/${file}: holds ${what}; keep plugin text plain`);
+}
+
 // 4. This repository's rules.
 const market = json('.claude-plugin/marketplace.json');
 const mcp = json(`${PLUGIN}/.mcp.json`);

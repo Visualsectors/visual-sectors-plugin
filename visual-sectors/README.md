@@ -10,22 +10,13 @@ This plugin gives Claude four things:
 - **The Breakout skill.** It shows Claude how to run the Breakout strategy, a lead hypothesis, not proven: each session's breakout signals and the model book's trade plan with stops, targets and exit days, sized down when market volatility is high, with the record and its caveats.
 - **The 1DTE gamma skill.** It shows Claude how to read the 1DTE gamma card (options that expire the next trading day): the session's trade or no-trade call, the expected move and the condor strikes. It has no formal verdict yet.
 
-Each trade plan is the strategy's model account: the same plan goes to every subscriber, and its shares are for a model account that started with $100,000. The skills never ask for your account size or holdings, and the plugin cannot place orders.
+Each trade plan is the strategy's model account: the same plan goes to every subscriber, and its shares are for a model account that started with 100,000 dollars. The skills never ask for your account size or holdings, and the plugin cannot place orders.
 
 ## Install
 
-In Claude Code (2.1.275 or later):
+In Claude Code (2.1.275 or later), install Visual Sectors from the plugin directory, or add this repository, Visualsectors/visual-sectors-plugin on GitHub, as a marketplace in the plugin manager and install the plugin from it.
 
-```
-/plugin install visual-sectors --marketplace Visualsectors/visual-sectors-plugin
-```
-
-In Claude on the web or the desktop app:
-
-1. Open claude.ai/customize/connectors, click Add, then Add custom connector. On a Team or Enterprise plan, an Owner adds it at claude.ai/admin-settings/connectors.
-2. Paste `https://api.visualsectors.com/mcp` as the Server URL and click Continue. Keep the name Visual Sectors and the sign-in method OAuth, then click Add.
-3. Sign in to your Visual Sectors account and click Allow and connect.
-4. In a chat, click +, find Visual Sectors under Connectors (or Plugins) and switch it on.
+In Claude on the web or the desktop app, open claude.ai/customize/connectors, select Add, then Add custom connector, and give it the URL https://api.visualsectors.com/mcp. Keep the sign-in method OAuth, sign in to your Visual Sectors account and allow read-only access. On a Team or Enterprise plan, an Owner adds it at claude.ai/admin-settings/connectors.
 
 ## Access
 
@@ -40,7 +31,7 @@ Plans are bought on the Visual Sectors website, never in the chat.
 ## What the plugin runs, sends and fetches
 
 - It runs no code on your computer. It contains three skills (text), one icon and the address of one remote MCP server.
-- Claude sends each tool request, such as a ticker, dates and field names, to `https://api.visualsectors.com/mcp`, and nowhere else. Sign-in runs on `https://visualsectors.com`.
+- Claude sends each tool request, such as a ticker, dates and field names, to https://api.visualsectors.com/mcp, and nowhere else. Sign-in runs on https://visualsectors.com.
 - With the same read-only permission, Claude can also read your saved Monitor risk lists, the ledger from each list's latest risk brief, and your alerts. It cannot create, change or delete them.
 - The server records each request for your plan's limits and billing. It never receives your conversation, Claude's memory or your files. The [privacy policy](https://api.visualsectors.com/legal/privacy) has the details.
 

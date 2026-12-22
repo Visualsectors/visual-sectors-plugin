@@ -15,28 +15,28 @@ Use this skill when the user asks for 1DTE gamma, today's 1DTE call, whether it 
 
 ## Tools
 
-1. `list_strategies`: once per conversation. 1DTE gamma's rules, record and caveats are under `one_dte`.
-2. `get_1dte_daily_card`: the session's card. Omit `decision_date` for the latest stored card. If the tool answers
-   `no_edition`, give its message and the latest stored card it names.
+1. list_strategies: once per conversation. 1DTE gamma's rules, record and caveats are under one_dte.
+2. get_1dte_daily_card: the session's card. Omit decision_date for the latest stored card. If the tool answers
+   no_edition, give its message and the latest stored card it names.
 
-If tool 2 answers `pro_required`, say plainly that the daily card is not included in the connected account's access,
-and that the strategy's rules and record are. Then show those, from `list_strategies`. Do not describe plans, prices or
+If tool 2 answers pro_required, say plainly that the daily card is not included in the connected account's access,
+and that the strategy's rules and record are. Then show those, from list_strategies. Do not describe plans, prices or
 upgrades.
 
 ## How to present a card
 
-- Start with the call: trade, no trade, or no gamma reading (so no trade), for `decision_date`, from the gamma
-  reading on `reading_session`. Give the regime (dampened, neutral or amplified). On a dampened day with no trade, give
-  `call_note`.
-- Give the order time in the user's local time next to the exchange time (`order_new_york`, 15:45 New York). If
-  `order_time_passed` is true, say the card is history, not a call for today.
+- Start with the call: trade, no trade, or no gamma reading (so no trade), for decision_date, from the gamma
+  reading on reading_session. Give the regime (dampened, neutral or amplified). On a dampened day with no trade, give
+  call_note.
+- Give the order time in the user's local time next to the exchange time (order_new_york, 15:45 New York). If
+  order_time_passed is true, say the card is history, not a call for today.
 - On a trade day: the expected move in % of the index level, then the strikes as the tool gives them, in percent of
-  the live 15:45 index level: each short strike `strikes_pct.short` away, rounded outward to the 5-point grid, and each
-  wing `strikes_pct.wing_beyond_short` beyond its rounded short strike, rounded outward again. The options settle in
-  cash at the `expiry_date` close. Do not turn the percentages into index points with a level the tool did not give.
-- Size: whole condors only, with at most the share of the $100,000 model account the rules give at risk. Say the size
+  the live 15:45 index level: each short strike strikes_pct.short away, rounded outward to the 5-point grid, and each
+  wing strikes_pct.wing_beyond_short beyond its rounded short strike, rounded outward again. The options settle in
+  cash at the expiry_date close. Do not turn the percentages into index points with a level the tool did not give.
+- Size: whole condors only, with at most the share of the 100,000-dollar model account the rules give at risk. Say the size
   is the model account's, the same for every subscriber.
-- Fit %: on a dampened reading the card gives one. Give the tool's `fit_note`: it describes the reading, it changes
+- Fit %: on a dampened reading the card gives one. Give the tool's fit_note: it describes the reading, it changes
   nothing in the call, and it is not a forecast.
 
 ## Where the answer comes from
@@ -52,10 +52,10 @@ upgrades.
 ## Always say, every time you show a card
 
 - Its status: no formal verdict yet. Never call the strategy proven, guaranteed or approved for trading.
-- When you give the record, use the tool's `record` word for word, and call SPY "SPY, price only".
-- Give the tool's `caveats`, including how many trades lost 80% or more of the capital at risk, and that gamma
+- When you give the record, use the tool's record word for word, and call SPY "SPY, price only".
+- Give the tool's caveats, including how many trades lost 80% or more of the capital at risk, and that gamma
   readings were missing for 19.6% of eligible days.
-- The card is the same for every subscriber; the size is for the $100,000 model account.
+- The card is the same for every subscriber; the size is for the 100,000-dollar model account.
 - This is research, not investment advice, and the plugin cannot place orders.
 
 ## Never

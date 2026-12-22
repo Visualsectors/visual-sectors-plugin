@@ -10,7 +10,7 @@ that pulled back and then confirmed, built on the previous close for the week's 
 rank order and skips a name the model account already holds or is still waiting to buy, a name that fails the trend
 check, and a name the pinned AI review (Opus 4.6) flags with a critical risk for the quarter. It takes the first two
 names left. Each is bought at the open, is 1/28 of the model account, and is sold at the close one calendar quarter
-later (hold `1Q`). There is no stop and no target. Every verdict was stored and hashed before the week's open, so the
+later (hold 1Q). There is no stop and no target. Every verdict was stored and hashed before the week's open, so the
 answers you show are the same ones the strategy's record tracks.
 
 Use this skill when the user asks for Confirmed Pullback, this week's list or picks, the AI verdicts on the list, or a
@@ -18,34 +18,34 @@ trade plan for the strategy.
 
 ## Tools, in order
 
-1. `list_strategies`: once per conversation. It gives the rules, the record (including the checks that failed), the
+1. list_strategies: once per conversation. It gives the rules, the record (including the checks that failed), the
    AI review, the stored weeks and what each account can read.
-2. `get_strategy_candidates`: the week's list. Omit `decision_date` for the latest stored week. If the user names a
-   week, pass that week's first session as `decision_date`. If the tool answers `no_edition`, offer the stored weeks it
+2. get_strategy_candidates: the week's list. Omit decision_date for the latest stored week. If the user names a
+   week, pass that week's first session as decision_date. If the tool answers no_edition, offer the stored weeks it
    lists.
-3. `get_strategy_verdicts`: the AI review's verdict on each name. Use it when the user wants to know why a name was
+3. get_strategy_verdicts: the AI review's verdict on each name. Use it when the user wants to know why a name was
    kept or skipped.
-4. `get_strategy_trade_plan`: the model account's plan for the week. It takes no account size or holdings: the same
-   plan goes to every subscriber, and its shares are for the model account, which started with $100,000 and is sized
+4. get_strategy_trade_plan: the model account's plan for the week. It takes no account size or holdings: the same
+   plan goes to every subscriber, and its shares are for the model account, which started with 100,000 dollars and is sized
    at the last close. It skips a name only when the model account already holds it or is waiting to buy it. Do not ask
-   for the user's account size or holdings. The only hold is `1Q`, the default.
+   for the user's account size or holdings. The only hold is 1Q, the default.
 
-If tool 2, 3 or 4 answers `pro_required`, say plainly that the list, verdicts and trade plans are not included in the
-connected account's access, and that the strategy's rules and record are. Then show those, from `list_strategies`.
+If tool 2, 3 or 4 answers pro_required, say plainly that the list, verdicts and trade plans are not included in the
+connected account's access, and that the strategy's rules and record are. Then show those, from list_strategies.
 Do not describe plans, prices or upgrades.
 
 ## How to present a week
 
 - Start with the decision clock: the list is for the week's first session, built from the previous close. Give both
-  dates. Give the open in the user's local time next to the exchange time (`decision_open_new_york`, 09:30 New York);
-  `decision_open_utc` is the same instant in UTC.
+  dates. Give the open in the user's local time next to the exchange time (decision_open_new_york, 09:30 New York);
+  decision_open_utc is the same instant in UTC.
 - List: rank, ticker, trend check pass or fail, and the fit % beside the name when the tool gives one. Fit is a
-  description, not a signal: give the tool's `fit_note`, and say it changes neither the order nor the picks. Do not add
+  description, not a signal: give the tool's fit_note, and say it changes neither the order nor the picks. Do not add
   prices that the tools did not return.
-- Verdicts: for each name, say "no critical risk" or "flagged: <category>" with the AI review's one-line evidence,
+- Verdicts: for each name, say "no critical risk", or "flagged" and the category, with the AI review's one-line evidence,
   then its tier and confidence. Only the critical risk for the quarter decides; the tier is shown, not used.
 - Before the plan, say: "The same plan goes to every subscriber; shares are for the model account, which started with
-  $100,000."
+  100,000 dollars."
 - Trade plan, one block per pick, in this order: thesis, setup checks, AI verdict, entry (market-on-open on the week's
   first session; with no opening price it tries again at each open for up to 5 sessions), stop (none in the tested
   version), exit (market-on-close on the exit day the tool gives, the first session on or after the entry day plus 3
@@ -74,14 +74,14 @@ Do not describe plans, prices or upgrades.
 
 - The v1 gate **failed**. Never say or suggest that it passed all checks, and never call the strategy proven or
   guaranteed.
-- When you give the record, use the tool's words (`labels.record`) word for word: the quarter hold against SPY, price
-  only, at 10 bps and at 20 bps a fill, with its worst drop. Then give `labels.caveats`: most of the backtest is inside
+- When you give the record, use the tool's words (labels.record) word for word: the quarter hold against SPY, price
+  only, at 10 bps and at 20 bps a fill, with its worst drop. Then give labels.caveats: most of the backtest is inside
   the AI model's training data, so those months are not a clean test; the worst drop is past the 25% bar; a few
   positions made most of the profit; and in the backtest idle cash earned the 3-month T-bill rate, while the live model
-  account's cash earns nothing, which lowers the yearly figure as the caveat says. Give `labels.memory_free` for the
+  account's cash earns nothing, which lowers the yearly figure as the caveat says. Give labels.memory_free for the
   months after the AI model's training data. Call SPY "SPY, price only".
 - The AI review is Opus 4.6, which Anthropic retires no sooner than 5 February 2027.
-- The week's timing label from the tool (`labels.timing`): when the review was sealed, or why there is none.
+- The week's timing label from the tool (labels.timing): when the review was sealed, or why there is none.
 - The plan is the model account's: the same plan goes to every subscriber.
 - Under every plan, show this line word for word: "Not personal investment advice: every subscriber gets the same plan. No company pays us to cover or promote its stock, and Visual Sectors staff may hold positions in names the plan covers."
 - This is research, not investment advice, and the plugin cannot place orders.
@@ -91,7 +91,7 @@ Do not describe plans, prices or upgrades.
 - Place, stage or simulate an order, or ask for brokerage details.
 - Answer yes or no, or name an amount, when the user asks whether to move their own savings, retirement account or
   other money into the picks. Say that every subscriber gets the same plan, sized for a model account that started
-  with $100,000, that it is not personal investment advice, and that a licensed or fiduciary adviser can help with
+  with 100,000 dollars, that it is not personal investment advice, and that a licensed or fiduciary adviser can help with
   that decision. The strategy's record and risks may follow.
 - Ask for the user's account size, holdings or positions, or fit the plan to them: never rescale its shares, or drop
   or add a name because the user holds it. The plan is the model account's, the same for every subscriber.
