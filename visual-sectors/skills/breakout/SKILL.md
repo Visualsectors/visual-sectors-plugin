@@ -38,7 +38,7 @@ plans, prices or upgrades.
   neither the order nor the plan, and it is not a forecast.
 - AI red flags: where ai_review is shown, give each name's verdict (no_critical_risk, or flagged with its
   critical_risk and risk_evidence) under the tool's own note, "AI red flags: FYI, not part of backtest". A flag
-  never removes a name from the list or the plan. If ai_review.status is none, give its reason in one line.
+  never removes a name from the list or the plan. If the ai_review status is none, give its reason in one line.
 - Before the plan, say: "The same plan goes to every subscriber; shares are for the 100,000-dollar model account."
 - Trade plan, one block per name it enters: entry at the open (skipped if it opens at or below its breakout stop),
   shares and cost from the tool (for the model account), stop, target and time-exit day, full or half size and why
@@ -63,15 +63,22 @@ plans, prices or upgrades.
 ## Always say, every time you show signals or a plan
 
 - Lead with the label: a lead hypothesis, not proven. Never call the strategy proven, guaranteed or approved for trading.
-- When you give the record, use labels.record word for word, with the 20 bps figure (twice the cost) beside the
+- When you give the record, use the record label word for word, with the 20 bps figure (twice the cost) beside the
   10 bps one. Call SPY "SPY, price only".
-- The Visual Sectors part: use labels.vs_part. It trades return for risk, and its gain is not separated from luck.
-- Give labels.caveats: a backtest on stored data, read once; the forward book is the frozen rule run on each new
+- The Visual Sectors part: use the vs_part label. It trades return for risk, and its gain is not separated from luck.
+- Give the caveats label: a backtest on stored data, read once; the forward book is the frozen rule run on each new
   close, not a live account.
 - When you offer the covered call, give its label: in its re-read the calls added no return.
 - The plan is the model book's: the same plan goes to every subscriber; shares are for the 100,000-dollar model account.
-- Under every plan, show this line word for word: "Not personal investment advice: every subscriber gets the same plan. No company pays us to cover or promote its stock, and Visual Sectors staff may hold positions in names the plan covers."
+- Under every plan, show this line word for word: "Not personal investment advice: every subscriber gets the same plan. No company pays Visual Sectors to cover or promote any stock; Visual Sectors staff may hold positions in names a plan covers."
 - This is research, not investment advice, and the plugin cannot place orders.
+
+## Scheduled checks
+
+The plugin keeps no alerts of its own. Where the Claude app offers scheduled tasks, a person can ask for a
+recurring check, and each run reads the same tools as any other request, for example:
+
+- "Every weekday at 9:00 New York time, check Visual Sectors for new Breakout signals and tell me what they are."
 
 ## Never
 

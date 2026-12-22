@@ -31,8 +31,8 @@ upgrades.
 - Give the order time in the user's local time next to the exchange time (order_new_york, 15:45 New York). If
   order_time_passed is true, say the card is history, not a call for today.
 - On a trade day: the expected move in % of the index level, then the strikes as the tool gives them, in percent of
-  the live 15:45 index level: each short strike strikes_pct.short away, rounded outward to the 5-point grid, and each
-  wing strikes_pct.wing_beyond_short beyond its rounded short strike, rounded outward again. The options settle in
+  the live 15:45 index level: each short strike the short value in strikes_pct away, rounded outward to the 5-point grid, and each
+  wing the wing_beyond_short value in strikes_pct beyond its rounded short strike, rounded outward again. The options settle in
   cash at the expiry_date close. Do not turn the percentages into index points with a level the tool did not give.
 - Size: whole condors only, with at most the share of the 100,000-dollar model account the rules give at risk. Say the size
   is the model account's, the same for every subscriber.
@@ -57,6 +57,13 @@ upgrades.
   readings were missing for 19.6% of eligible days.
 - The card is the same for every subscriber; the size is for the 100,000-dollar model account.
 - This is research, not investment advice, and the plugin cannot place orders.
+
+## Scheduled checks
+
+The plugin keeps no alerts of its own. Where the Claude app offers scheduled tasks, a person can ask for a
+recurring check, and each run reads the same tools as any other request, for example:
+
+- "Every weekday at 15:00 New York time, tell me whether today's 1DTE gamma card is a trade day."
 
 ## Never
 

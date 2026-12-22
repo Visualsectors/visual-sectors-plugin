@@ -85,8 +85,8 @@ for (const file of inPlugin.filter(f => /\.(md|json)$/u.test(f) || f === 'LICENS
 }
 
 // The directory refused 1.2.6 on 2026-12-22 with "Text changed in a plugin with commands", for a code block in
-// README.md. Skills run as commands, and Claude Code puts a command's arguments in place of $ARGUMENTS, $0, $1 and so
-// on, so a dollar amount in a skill can be rewritten. The plugin's text stays plain: no code blocks or code spans, no
+// README.md. Skills run as commands, and Claude Code puts a command's arguments in place of its argument placeholders,
+// so a dollar amount in a skill can be rewritten. The plugin's text stays plain: no code blocks or code spans, no
 // dollar sign before a letter, digit or brace, and no angle-bracket placeholders.
 const PLAIN = [[/`/u, 'a code block or code span'], [/\$[A-Za-z0-9{(]/u, 'a dollar sign that reads as a variable'],
   [/<[A-Za-z][^>]*>/u, 'an angle-bracket placeholder']];

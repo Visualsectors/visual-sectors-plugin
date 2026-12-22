@@ -5,7 +5,7 @@ indicators, technicals, fundamentals, price history, news and sentiment, and mac
 
 This plugin gives Claude five things:
 
-- **The Visual Sectors connector.** Claude reads the Visual Sectors Data API for any US-listed stock: support and resistance levels and their hold rates over past sessions, technical indicators, fundamentals, daily price history, news with its sentiment score, macro series, the market regime, the options indicators, the gamma regime, the expected move and the per-stock volatility index. Every tool is read-only.
+- **The Visual Sectors connector.** Claude reads the Visual Sectors Data API for any US-listed stock: support and resistance levels and their hold rates over past sessions, technical indicators, fundamentals, daily price history, news with its sentiment score, macro series, the options indicators, the gamma regime, the expected move and the per-stock volatility index. Every tool is read-only.
 - **The Confirmed Pullback skill.** It shows Claude how to run Visual Sectors' first AI strategy for a week: the list, the AI review's verdicts and the model account's plan, held one calendar quarter, with the strategy's record and its caveats.
 - **The Breakout skill.** It shows Claude how to run the Breakout strategy, a lead hypothesis, not proven: each session's breakout signals and the model book's trade plan with stops, targets and exit days, sized down when market volatility is high, with the record and its caveats.
 - **The market data skill.** It shows Claude which Visual Sectors tool answers which question about a stock, how to show a stock's chart card with its support and resistance levels where Claude shows app cards, and to ask which symbol you meant when a symbol has no current prices.
@@ -13,15 +13,9 @@ This plugin gives Claude five things:
 
 Each trade plan is the strategy's model account: the same plan goes to every subscriber, and its shares are for a model account that started with 100,000 dollars. The skills never ask for your account size or holdings, and the plugin cannot place orders.
 
-## Install
-
-In Claude Code (2.1.275 or later), install Visual Sectors from the plugin directory, or add this repository, Visualsectors/visual-sectors-plugin on GitHub, as a marketplace in the plugin manager and install the plugin from it.
-
-In Claude on the web or the desktop app, open claude.ai/customize/connectors, select Add, then Add custom connector, and give it the URL https://api.visualsectors.com/mcp. Keep the sign-in method OAuth, sign in to your Visual Sectors account and allow read-only access. On a Team or Enterprise plan, an Owner adds it at claude.ai/admin-settings/connectors.
-
 ## Access
 
-Connect with your Visual Sectors account. Signing in takes you to visualsectors.com and asks you to approve read-only access. Your plan decides what you can read, and a tool says so when something is not included:
+Connect with your Visual Sectors account. Signing in takes you to the Visual Sectors website and asks you to approve read-only access. Your plan decides what you can read, and a tool says so when something is not included:
 
 - Supporting datasets, such as levels, technicals, fundamentals, price history, news and macro series, come with your Data API plan and its limits. Options indicators need Data API Pro.
 - Each strategy's rules and record are free.
@@ -32,15 +26,22 @@ Plans are bought on the Visual Sectors website, never in the chat.
 ## What the plugin runs, sends and fetches
 
 - It runs no code on your computer. It contains four skills (text), one icon and the address of one remote MCP server.
-- Claude sends each tool request, such as a ticker, dates and field names, to https://api.visualsectors.com/mcp, and nowhere else. Sign-in runs on https://visualsectors.com.
-- With the same read-only permission, Claude can also read your saved Monitor risk lists, the ledger from each list's latest risk brief, and your alerts. It cannot create, change or delete them.
+- Claude sends each tool request, such as a ticker, dates and field names, only to the Visual Sectors MCP server that the plugin declares, and nowhere else. Sign-in runs on the Visual Sectors website.
 - The server records each request for your plan's limits and billing. It never receives your conversation, Claude's memory or your files. The [privacy policy](https://api.visualsectors.com/legal/privacy) has the details.
+
+## Example requests
+
+- What strategies does Visual Sectors publish, and what are their rules and records?
+- Show me the support and resistance levels and the gamma regime for SPY.
+- What is on this week's Confirmed Pullback list, and what does the model account's plan buy?
+- Is today a 1DTE gamma trade day? Give the expected move and the strikes as percentages.
+- As a scheduled task, where the Claude app offers them: every weekday at 9:00 New York time, check Visual Sectors for new Breakout signals and tell me what they are. The plugin keeps no alerts of its own; each run reads the same tools as any other request.
 
 ## Not investment advice
 
 Market data and derived indicators for information only. Not investment advice. Past results, backtested or live, do not predict future returns. The plugin cannot place trades, reach a brokerage account or move money.
 
-Not personal investment advice: every subscriber gets the same plan. No company pays us to cover or promote its stock, and Visual Sectors staff may hold positions in names the plan covers.
+Not personal investment advice: every subscriber gets the same plan. No company pays Visual Sectors to cover or promote any stock; Visual Sectors staff may hold positions in names a plan covers.
 
 ## Links
 

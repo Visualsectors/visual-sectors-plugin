@@ -7,7 +7,7 @@ description: Read Visual Sectors market data for a US-listed stock or ETF - its 
 
 Use this skill when the user asks about one US-listed stock or ETF: its chart, its support and resistance levels, its
 price history, technical indicators, fundamentals, news, options readings, gamma regime, expected move or volatility
-index. Use it too for a screen of stocks, a macro series or the market regime.
+index. Use it too for a screen of stocks or a macro series.
 
 ## The symbol
 
@@ -22,9 +22,9 @@ suggests and ask the user which one they meant.
    cards, the card is the chart: do not draw a second one. Give the levels and the last close in words beside it.
 2. get_ticker_snapshot: several sections for one symbol in one call. It names any section it could not read.
 3. get_levels: the current support and resistance levels with how often each held in past sessions.
-4. get_timeseries, get_technical_indicator, get_fundamentals, get_news, get_macro and get_market_regime: price
+4. get_timeseries, get_technical_indicator, get_fundamentals, get_news and get_macro: price
    history, one indicator (list_technical_indicators lists them), company figures and peers, headlines with their
-   sentiment scores, macro series and the market regime.
+   sentiment scores and macro series.
 5. With Data API Pro: get_options_indicator (list_options_indicators lists the 25 indicators),
    get_options_gamma_regime, get_options_expected_move, get_options_performance and get_volatility_index_history.
    The volatility index is Visual Sectors' own per-stock measure, not the official VIX.
@@ -40,6 +40,13 @@ give what the account does include. Do not describe plans, prices or upgrades.
 - Hold rates, indicator readings and past outcomes describe the past. They are not forecasts.
 - Summarise the data rather than reproducing long tables of raw Visual Sectors values.
 - End with two or three short follow-up research questions these tools can answer.
+
+## Scheduled checks
+
+The plugin keeps no alerts of its own. Where the Claude app offers scheduled tasks, a person can ask for a
+recurring check, and each run reads the same tools as any other request, for example:
+
+- "Every Friday after the close, show me the support and resistance levels and the gamma regime for SPY."
 
 ## Never
 
