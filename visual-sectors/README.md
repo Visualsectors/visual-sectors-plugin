@@ -3,11 +3,12 @@
 Visual Sectors market data and three strategies for US-listed stock research: support and resistance, 25 options
 indicators, technicals, fundamentals, price history, news and sentiment, and macro series.
 
-This plugin gives Claude four things:
+This plugin gives Claude five things:
 
 - **The Visual Sectors connector.** Claude reads the Visual Sectors Data API for any US-listed stock: support and resistance levels and their hold rates over past sessions, technical indicators, fundamentals, daily price history, news with its sentiment score, macro series, the market regime, the options indicators, the gamma regime, the expected move and the per-stock volatility index. Every tool is read-only.
 - **The Confirmed Pullback skill.** It shows Claude how to run Visual Sectors' first AI strategy for a week: the list, the AI review's verdicts and the model account's plan, held one calendar quarter, with the strategy's record and its caveats.
 - **The Breakout skill.** It shows Claude how to run the Breakout strategy, a lead hypothesis, not proven: each session's breakout signals and the model book's trade plan with stops, targets and exit days, sized down when market volatility is high, with the record and its caveats.
+- **The market data skill.** It shows Claude which Visual Sectors tool answers which question about a stock, how to show a stock's chart card with its support and resistance levels where Claude shows app cards, and to ask which symbol you meant when a symbol has no current prices.
 - **The 1DTE gamma skill.** It shows Claude how to read the 1DTE gamma card (options that expire the next trading day): the session's trade or no-trade call, the expected move and the condor strikes. It has no formal verdict yet.
 
 Each trade plan is the strategy's model account: the same plan goes to every subscriber, and its shares are for a model account that started with 100,000 dollars. The skills never ask for your account size or holdings, and the plugin cannot place orders.
@@ -30,7 +31,7 @@ Plans are bought on the Visual Sectors website, never in the chat.
 
 ## What the plugin runs, sends and fetches
 
-- It runs no code on your computer. It contains three skills (text), one icon and the address of one remote MCP server.
+- It runs no code on your computer. It contains four skills (text), one icon and the address of one remote MCP server.
 - Claude sends each tool request, such as a ticker, dates and field names, to https://api.visualsectors.com/mcp, and nowhere else. Sign-in runs on https://visualsectors.com.
 - With the same read-only permission, Claude can also read your saved Monitor risk lists, the ledger from each list's latest risk brief, and your alerts. It cannot create, change or delete them.
 - The server records each request for your plan's limits and billing. It never receives your conversation, Claude's memory or your files. The [privacy policy](https://api.visualsectors.com/legal/privacy) has the details.

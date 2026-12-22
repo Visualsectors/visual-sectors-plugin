@@ -46,7 +46,7 @@ if (plugin) {
     errors.push(`directory refuses: ${f.code}: ${f.message}`);
   }
   const skills = plugin.provides?.skills ?? [];
-  if (skills.length !== 3) errors.push(`validator saw ${skills.length} skills, expected 3`);
+  if (skills.length !== 4) errors.push(`validator saw ${skills.length} skills, expected 4`);
 }
 
 // 3. The directory's checks that the validator does not run. Its portal reported them on 2026-12-06 for the plugin
@@ -94,6 +94,8 @@ for (const file of inPlugin.filter(f => /\.md$/u.test(f))) {
   const text = read(`${PLUGIN}/${file}`);
   for (const [re, what] of PLAIN) if (re.test(text)) errors.push(`${PLUGIN}/${file}: holds ${what}; keep plugin text plain`);
 }
+// The repository's own README too: the directory named "README.md" when it refused 1.2.6, without saying which one.
+for (const [re, what] of PLAIN) if (re.test(read('README.md'))) errors.push(`README.md: holds ${what}; keep it plain`);
 
 // 4. This repository's rules.
 const market = json('.claude-plugin/marketplace.json');
