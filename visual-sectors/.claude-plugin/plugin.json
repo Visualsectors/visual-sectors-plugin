@@ -1,7 +1,7 @@
 {
   "name": "visual-sectors",
   "version": "1.2.7",
-  "description": "Visual Sectors market data and three strategies, Confirmed Pullback, Breakout and 1DTE gamma, for US-listed stock research, read through your Visual Sectors account.",
+  "description": "Three backtested strategies, 25 proprietary options indicators, gamma regime, VX and support/resistance levels, for swing traders and long-term investors. Same for everyone. Cannot place orders.",
   "author": {
     "name": "Visual Sectors",
     "url": "https://visualsectors.com"
