@@ -46,7 +46,7 @@ if (plugin) {
     errors.push(`directory refuses: ${f.code}: ${f.message}`);
   }
   const skills = plugin.provides?.skills ?? [];
-  if (skills.length !== 3) errors.push(`validator saw ${skills.length} skills, expected 3`);
+  if (skills.length !== 4) errors.push(`validator saw ${skills.length} skills, expected 4`);
 }
 
 // 3. The directory's checks that the validator does not run. Its portal reported them on 2026-12-06 for the plugin
@@ -83,6 +83,19 @@ for (const file of inPlugin.filter(f => /\.(md|json)$/u.test(f) || f === 'LICENS
   const text = read(`${PLUGIN}/${file}`);
   for (const [re, what] of RISKY) if (re.test(text)) errors.push(`${PLUGIN}/${file}: names ${what}; the directory refuses it in a plugin`);
 }
+
+// The directory refused 1.2.6 on 2026-12-22 with "Text changed in a plugin with commands", for a code block in
+// README.md. Skills run as commands, and Claude Code puts a command's arguments in place of its argument placeholders,
+// so a dollar amount in a skill can be rewritten. The plugin's text stays plain: no code blocks or code spans, no
+// dollar sign before a letter, digit or brace, and no angle-bracket placeholders.
+const PLAIN = [[/`/u, 'a code block or code span'], [/\$[A-Za-z0-9{(]/u, 'a dollar sign that reads as a variable'],
+  [/<[A-Za-z][^>]*>/u, 'an angle-bracket placeholder']];
+for (const file of inPlugin.filter(f => /\.md$/u.test(f))) {
+  const text = read(`${PLUGIN}/${file}`);
+  for (const [re, what] of PLAIN) if (re.test(text)) errors.push(`${PLUGIN}/${file}: holds ${what}; keep plugin text plain`);
+}
+// The repository's own README too: the directory named "README.md" when it refused 1.2.6, without saying which one.
+for (const [re, what] of PLAIN) if (re.test(read('README.md'))) errors.push(`README.md: holds ${what}; keep it plain`);
 
 // 4. This repository's rules.
 const market = json('.claude-plugin/marketplace.json');
