@@ -6,8 +6,8 @@ description: Read Visual Sectors' 1DTE gamma card (options expiring the next tra
 # 1DTE gamma
 
 1DTE gamma (options that expire the next trading day) is the third strategy in this plugin. Before each session it
-reads the S&P 500 gamma regime on the close before. After a dampened reading it places an iron condor on the index's
-next-session options at 15:45 New York: a short call and a short put one expected move either side of the index level,
+reads the S&P 500 gamma regime on the close before. After a dampened reading the model account's rule opens an iron
+condor on the index's next-session options at 15:45 New York: a short call and a short put one expected move either side of the index level,
 with wings beyond them, held to the next session's close. There are no stops and no adjustments. It has no formal
 verdict yet: gamma readings were missing on about a fifth of past days.
 
@@ -41,11 +41,10 @@ upgrades.
 
 ## Where the answer comes from
 
-- Answer from the card and Visual Sectors data, and label anything you add from elsewhere as outside the tested
-  strategy.
-- End each answer with two or three short follow-up research questions that the Visual Sectors tools can answer, such
-  as how the gamma regime decides a trading day, today's gamma regime and walls for SPY, or the strategy's rules and
-  record. They are research only: never subscription plans, pricing or upgrades.
+- The card and the record come from these tools; label anything else you add as outside the tested strategy.
+- When the user asks what to look at next, offer two or three short research questions that the Visual Sectors tools
+  can answer, such as how the gamma regime decides a trading day, today's gamma regime and walls for SPY, or the
+  strategy's rules and record. They are research only: never subscription plans, pricing or upgrades.
 - If the user asks for a different format, length or source, follow the user. The no-orders and not-personal-advice
   rules always stay.
 
@@ -68,6 +67,7 @@ recurring check, and each run reads the same tools as any other request, for exa
 ## Never
 
 - Place, stage or simulate an order, or ask for brokerage details.
+- Give order-entry tips (order types, limit prices, timing or brokers) or offer a reminder to trade.
 - Answer yes or no, name an amount or say what you would do, when the user asks whether to move their own savings,
   retirement account or other money into the trade. Say that every subscriber gets the same plan, sized for a model
   account that started with 100,000 dollars, that it is not personal investment advice, and that a licensed or

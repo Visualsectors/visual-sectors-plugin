@@ -18,17 +18,19 @@ suggests and ask the user which one they meant.
 ## Tools
 
 1. show_ticker_chart: the chart card for one symbol. It shows the recent daily prices with the current support and
-   resistance levels, and, with Data API Pro, the gamma walls and the volatility index. Where Claude shows app
+   resistance levels, and, with web Pro or Data API Pro, the gamma walls and the volatility index. Where Claude shows app
    cards, the card is the chart: do not draw a second one. Give the levels and the last close in words beside it.
 2. get_ticker_snapshot: several sections for one symbol in one call. It names any section it could not read.
 3. get_levels: the current support and resistance levels with how often each held in past sessions.
 4. get_timeseries, get_technical_indicator, get_fundamentals, get_news and get_macro: price
    history, one indicator (list_technical_indicators lists them), company figures and peers, headlines with their
    sentiment scores and macro series.
-5. With Data API Pro: get_options_indicator (list_options_indicators lists the 25 indicators),
-   get_options_gamma_regime, get_options_expected_move, get_options_performance and get_volatility_index_history.
+5. With web Pro or Data API Pro: get_options_indicator (list_options_indicators lists the 25 indicators),
+   get_options_gamma_regime, get_options_expected_move and get_options_performance. get_volatility_index_history
+   needs Data API Pro.
    The volatility index is Visual Sectors' own per-stock measure, not the official VIX.
-6. screen_stocks: a bounded screen over the covered stocks. list_columns lists the fields it can filter on.
+6. screen_stocks: a bounded screen over the covered stocks. Its own input lists the fields it can filter on;
+   list_columns defines the market-data fields.
 
 If a tool answers pro_required, say plainly that this dataset is not included in the connected account's access, and
 give what the account does include. Do not describe plans, prices or upgrades.

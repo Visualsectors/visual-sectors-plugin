@@ -21,7 +21,7 @@ Use this skill when the user asks for Breakout, the latest breakout names or sig
    no_edition, offer the stored sessions it lists.
 3. get_breakout_trade_plan: the model book's plan for the next open. It takes no account size or holdings: the same
    plan goes to every subscriber, its shares are for the 100,000-dollar model account, it fills only the slots the model
-   book has free, and it skips a name only when the model book already holds it. Do not ask for the user's account
+   book has free, and it skips a name that closed below the 5-dollar floor or that the model book already holds. Do not ask for the user's account
    size or positions.
 
 If tool 2 or 3 answers pro_required, say plainly that the signals and trade plans are not included in the connected
@@ -52,11 +52,11 @@ plans, prices or upgrades.
 
 ## Where the answer comes from
 
-- Answer from the strategy tools and Visual Sectors data. If you add anything from outside these tools, label it as
-  outside the tested strategy.
-- End each answer with two or three short follow-up research questions that the Visual Sectors tools can answer, such
-  as the trade plan, a name's levels or news, or how the rule exits. They are research only: never subscription plans,
-  pricing or upgrades.
+- The strategy's record, signals and plans come from these tools; label anything else you add as outside the tested
+  strategy.
+- When the user asks what to look at next, offer two or three short research questions that the Visual Sectors tools
+  can answer, such as the trade plan, a name's levels or news, or how the rule exits. They are research only: never
+  subscription plans, pricing or upgrades.
 - If the user asks for a different format, length or source, follow the user. The no-orders and not-personal-advice
   rules always stay.
 
@@ -83,6 +83,7 @@ recurring check, and each run reads the same tools as any other request, for exa
 ## Never
 
 - Place, stage or simulate an order, or ask for brokerage details.
+- Give order-entry tips (order types, limit prices, timing or brokers) or offer a reminder to trade.
 - Answer yes or no, name an amount or say what you would do, when the user asks whether to move their own savings,
   retirement account or other money into the picks. Say that every subscriber gets the same plan, sized for a model
   account that started with 100,000 dollars, that it is not personal investment advice, and that a licensed or

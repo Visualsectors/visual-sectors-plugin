@@ -5,7 +5,7 @@ indicators, technicals, fundamentals, price history, news and sentiment, and mac
 
 This plugin gives Claude five things:
 
-- **The Visual Sectors connector.** Claude reads the Visual Sectors Data API for any US-listed stock: support and resistance levels and their hold rates over past sessions, technical indicators, fundamentals, daily price history, news with its sentiment score, macro series, the options indicators, the gamma regime, the expected move and the per-stock volatility index. Every tool is read-only.
+- **The Visual Sectors connector.** Claude reads the Visual Sectors Data API for the US-listed stocks it covers: support and resistance levels and their hold rates over past sessions, technical indicators, fundamentals, daily price history, news with its sentiment score, macro series, the options indicators, the gamma regime, the expected move and the per-stock volatility index. Every tool is read-only.
 - **The Confirmed Pullback skill.** It shows Claude how to run Visual Sectors' first AI strategy for a week: the list, the AI review's verdicts and the model account's plan, held one calendar quarter, with the strategy's record and its caveats.
 - **The Breakout skill.** It shows Claude how to run the Breakout strategy, a lead hypothesis, not proven: each session's breakout signals and the model book's trade plan with stops, targets and exit days, sized down when market volatility is high, with the record and its caveats.
 - **The market data skill.** It shows Claude which Visual Sectors tool answers which question about a stock, how to show a stock's chart card with its support and resistance levels where Claude shows app cards, and to ask which symbol you meant when a symbol has no current prices.
@@ -17,7 +17,7 @@ Each trade plan is the strategy's model account: the same plan goes to every sub
 
 Connect with your Visual Sectors account. Signing in takes you to the Visual Sectors website and asks you to approve read-only access. Your plan decides what you can read, and a tool says so when something is not included:
 
-- Supporting datasets, such as levels, technicals, fundamentals, price history, news and macro series, come with your Data API plan and its limits. Options indicators need Data API Pro.
+- Supporting datasets, such as levels, technicals, fundamentals, price history, news and macro series, come with your Data API plan and its limits. Options indicators, the gamma regime and the expected move need web Pro or Data API Pro; the volatility index history needs Data API Pro.
 - Each strategy's rules and record are free.
 - The strategies' weekly and daily lists, AI verdicts, trade plans and the 1DTE card need web Pro or Data API Pro.
 
@@ -27,7 +27,7 @@ Plans are bought on the Visual Sectors website, never in the chat.
 
 - It runs no code on your computer. It contains four skills (text), one icon and the address of one remote MCP server.
 - Claude sends each tool request, such as a ticker, dates and field names, only to the Visual Sectors MCP server that the plugin declares, and nowhere else. Sign-in runs on the Visual Sectors website.
-- The server records each request for your plan's limits and billing. It never receives your conversation, Claude's memory or your files. The [privacy policy](https://api.visualsectors.com/legal/privacy) has the details.
+- Visual Sectors keeps your account's name and e-mail, the record of the connection you approved, and a log of each request (the dataset, the ticker, the status and the timing), to run the service, enforce limits, investigate faults and see which data is used. The request log is kept 13 months. It never receives your conversation, Claude's memory or your files. The [privacy policy](https://api.visualsectors.com/legal/privacy) has the details.
 
 ## Example requests
 
