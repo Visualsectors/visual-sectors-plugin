@@ -1,6 +1,6 @@
 {
   "name": "visual-sectors",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "description": "Three backtested strategies, 25 proprietary options indicators, gamma regime, VX and support/resistance levels, for swing traders and long-term investors. Same for everyone. Cannot place orders.",
   "author": {
     "name": "Visual Sectors",

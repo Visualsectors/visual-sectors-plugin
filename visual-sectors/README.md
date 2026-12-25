@@ -27,7 +27,7 @@ Plans are bought on the Visual Sectors website, never in the chat.
 
 - It runs no code on your computer. It contains four skills (text), one icon and the address of one remote MCP server.
 - Claude sends each tool request, such as a ticker, dates and field names, only to the Visual Sectors MCP server that the plugin declares, and nowhere else. Sign-in runs on the Visual Sectors website.
-- Visual Sectors keeps your account's name and e-mail, the record of the connection you approved, and a log of each request (the dataset, the ticker, the status and the timing), to run the service, enforce limits, investigate faults and see which data is used. The request log is kept 13 months. It never receives your conversation, Claude's memory or your files. The [privacy policy](https://api.visualsectors.com/legal/privacy) has the details.
+- Visual Sectors keeps your account's name and e-mail, the record of the connection you approved, and a log of each request (the dataset, the ticker, the status and the timing), to run the service, enforce limits, investigate faults and see which data is used. The request log is kept 13 months. It never receives your conversation, Claude's memory or your files. The privacy policy, linked at the end of this page, has the details.
 
 ## Example requests
 
